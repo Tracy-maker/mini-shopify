@@ -8,7 +8,7 @@ A genuine Shopify Online Store theme project and hands-on cross-border pet-retai
 
 ## Theme v0.1
 
-A responsive editorial pet brand homepage, accessible category cards, an editable hero image and text, and Horizon's original native product listing, collection pages, search, product detail, cart and checkout entry points. Categories link to the selected real Shopify collection, with native product search as a fallback. The illustration is branding, not a product photo. Real products, inventory, prices and checkout are controlled in Shopify Admin; no sample order or claim of a real sale.
+A responsive editorial pet brand homepage, accessible category cards, an editable hero image and text, and Horizon's original native product listing, collection pages, search, product detail, cart and checkout entry points. Categories link to the selected real Shopify collection, with native product search as a fallback. The editorial concept lifestyle image is AI-generated brand direction, not a photograph of actual merchandise. The merchant can replace it in the theme editor. Product cards retain real Shopify data only. Real products, inventory, prices and checkout are controlled in Shopify Admin; no sample order or claim of a real sale.
 
 ## Architecture
 

@@ -48,7 +48,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h3>The everyday edit</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -183,8 +183,8 @@
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
+        "columns_gap": 16,
+        "rows_gap": 28,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
@@ -212,7 +212,7 @@
           "type": "category",
           "settings": {
             "title": "For cats",
-            "caption": "Curious little comforts",
+            "caption": "Comfort, play and curiosity",
             "search_term": "cat",
             "icon": "cat",
             "tone": "peach"
