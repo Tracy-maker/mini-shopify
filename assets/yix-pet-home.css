@@ -1,0 +1,32 @@
+/* Yix Pet Store — self-contained brand section; no framework runtime. */
+.yix-pet{--yix-ink:#253e35;--yix-paper:#f9f5ec;--yix-sage:#e6edd9;--yix-peach:#f5e3d7;--yix-cream:#f5ebcb;color:var(--yix-ink);max-width:1440px;margin-inline:auto;padding:clamp(16px,3vw,48px);container-type:inline-size}
+.yix-pet *{box-sizing:border-box}
+.yix-pet__hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--yix-paper);border-radius:28px;overflow:hidden;min-height:420px}
+.yix-pet__copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,84px);gap:22px}
+.yix-pet__eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;line-height:1.5}
+.yix-pet h1{font-family:Georgia,serif;font-size:clamp(42px,5.6vw,82px);font-weight:600;line-height:1.03;letter-spacing:-.055em;color:inherit;margin:0;max-width:10ch}
+.yix-pet__description{font-size:clamp(15px,1.45vw,19px);line-height:1.55;max-width:38ch}
+.yix-pet__description p{margin:0}
+.yix-pet__primary{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:52px;border-radius:100px;padding:12px 24px;color:white;background:var(--yix-ink);text-decoration:none;font-weight:650}
+.yix-pet__primary:hover{background:#375a47;color:white}
+.yix-pet__primary:focus-visible,.yix-pet__category:focus-visible,.yix-pet__categories-head a:focus-visible{outline:3px solid #825c3f;outline-offset:4px}
+.yix-pet__visual{position:relative;min-height:300px;background:var(--yix-sage);display:grid;place-items:center;overflow:hidden}
+.yix-pet__image{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.yix-pet__illustration{display:block;width:min(86%,500px);height:auto;margin:16px auto}
+.yix-pet__visual-note{position:absolute;bottom:18px;right:20px;font-size:12px;font-style:italic;font-family:Georgia,serif;color:var(--yix-ink)}
+.yix-pet__categories{padding-block:clamp(25px,4vw,54px) 0}
+.yix-pet__categories-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.yix-pet__categories-head h2{font-size:clamp(23px,3vw,32px);font-weight:650;letter-spacing:-.035em;color:inherit;margin:0}
+.yix-pet__categories-head a{color:inherit;font-size:14px;text-underline-offset:4px;white-space:nowrap}
+.yix-pet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.yix-pet__category{display:flex;gap:14px;align-items:center;min-height:110px;padding:20px;text-decoration:none;color:var(--yix-ink);border-radius:20px;background:var(--yix-sage)}
+.yix-pet__category--peach{background:var(--yix-peach)}
+.yix-pet__category--cream{background:var(--yix-cream)}
+.yix-pet__category-icon{display:grid;place-items:center;background:#fff9;border-radius:50%;width:55px;height:55px;flex:0 0 55px}
+.yix-pet__category-icon svg{width:34px;height:34px;display:block}
+.yix-pet__category strong,.yix-pet__category small{display:block;overflow-wrap:anywhere}
+.yix-pet__category strong{font-size:16px;line-height:1.3;font-weight:700}
+.yix-pet__category small{font-size:13px;line-height:1.4;margin-top:5px;opacity:.83}
+.yix-pet__arrow{margin-inline-start:auto;font-size:18px}
+@media(prefers-reduced-motion:no-preference){.yix-pet__category,.yix-pet__primary{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}.yix-pet__category:hover{transform:translateY(-3px);box-shadow:0 8px 20px #253e3518}.yix-pet__category:hover .yix-pet__arrow{transform:translate(2px,-2px)}}
+@container (max-width:760px){.yix-pet__hero{grid-template-columns:1fr;min-height:0;border-radius:20px}.yix-pet__copy{padding:28px;gap:16px}.yix-pet h1{font-size:clamp(41px,9vw,64px)}.yix-pet__visual{min-height:255px}.yix-pet__grid{grid-template-columns:1fr}.yix-pet__category{min-height:84px;padding:15px}.yix-pet__categories-head h2{font-size:23px}.yix-pet__categories-head a{font-size:13px}}

@@ -1,0 +1,94 @@
+{% liquid
+  assign catalog_url = section.settings.catalog_link | default: routes.all_products_collection_url
+  assign hero_alt = section.settings.hero_image.alt | default: section.settings.heading
+%}
+{{ 'yix-pet-home.css' | asset_url | stylesheet_tag }}
+<section class="yix-pet" aria-labelledby="YixPetTitle-{{ section.id }}">
+  <div class="yix-pet__hero">
+    <div class="yix-pet__copy">
+      <span class="yix-pet__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h1 id="YixPetTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+      <div class="yix-pet__description">{{ section.settings.description }}</div>
+      <a class="yix-pet__primary" href="{{ catalog_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="yix-pet__visual">
+      {% if section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 1440 | image_tag: widths: '360,540,720,960,1440', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt, class: 'yix-pet__image' }}
+      {% else %}
+        <svg class="yix-pet__illustration" viewBox="0 0 500 400" aria-hidden="true" focusable="false">
+          <circle cx="250" cy="208" r="173" fill="#dce6cb"/>
+          <circle cx="250" cy="208" r="144" fill="none" stroke="#53654c" stroke-width="1" stroke-dasharray="3 8"/>
+          <path d="M132 262c-8-76 35-130 70-130 18 0 32 10 42 29 11-19 25-29 43-29 35 0 77 54 69 130-7 57-47 82-112 82s-105-25-112-82Z" fill="#fdf7ea" stroke="#253e35" stroke-width="5"/>
+          <path d="M139 206c-35 3-49-38-34-84 6-19 21-36 42-36 26 0 43 22 42 50" fill="#c98a63" stroke="#253e35" stroke-width="5" stroke-linecap="round"/>
+          <path d="M352 206c35 3 49-38 34-84-6-19-21-36-42-36-26 0-43 22-42 50" fill="#c98a63" stroke="#253e35" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="203" cy="228" rx="10" ry="14" fill="#253e35"/><ellipse cx="289" cy="228" rx="10" ry="14" fill="#253e35"/>
+          <path d="M229 250q17-11 34 0-2 17-17 18-15-1-17-18Z" fill="#253e35"/>
+          <path d="M246 268v11m0 0q-13 13-27 3m27-3q13 13 27 3" fill="none" stroke="#253e35" stroke-width="4" stroke-linecap="round"/>
+          <path d="M176 315q71 26 141 0" fill="none" stroke="#d08a64" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="246" cy="332" r="16" fill="#f4ce77" stroke="#253e35" stroke-width="3"/>
+          <path d="M70 87v20m-10-10h20m360 163v24m-12-12h24m-60-182v16m-8-8h16" fill="none" stroke="#53654c" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="yix-pet__visual-note">{{ section.settings.art_caption | escape }}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if section.blocks.size > 0 %}
+    <div class="yix-pet__categories">
+      <div class="yix-pet__categories-head"><h2>{{ section.settings.category_heading | escape }}</h2><a href="{{ catalog_url }}">Browse all <span aria-hidden="true">↗</span></a></div>
+      <div class="yix-pet__grid">
+        {% for block in section.blocks %}
+          {% liquid
+            assign category_url = block.settings.collection.url
+            if category_url == blank and block.settings.search_term != blank
+              assign query = block.settings.search_term | url_encode
+              assign category_url = routes.search_url | append: '?type=product&q=' | append: query
+            endif
+            assign category_url = category_url | default: catalog_url
+          %}
+          <a class="yix-pet__category yix-pet__category--{{ block.settings.tone }}" href="{{ category_url }}" {{ block.shopify_attributes }}>
+            <span class="yix-pet__category-icon" aria-hidden="true">
+              {% case block.settings.icon %}
+                {% when 'dog' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16c-5-7-10-1-8 9 1 5 5 7 8 4m20-13c5-7 10-1 8 9-1 5-5 7-8 4M24 11c-10 0-15 9-14 17 1 8 7 13 14 13s13-5 14-13c1-8-4-17-14-17Z"/><path d="M18 24h.1m12 0h.1M21 30l3 3 3-3m-3 3v3"/></svg>
+                {% when 'cat' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21V8l11 8h4l11-8v13c5 17-4 22-13 22S6 38 11 21Z"/><path d="M18 27h.1m12 0h.1m-9 5 3 2 3-2M9 31l-6-2m6 7-6 2m36-7 6-2m-6 7 6 2"/></svg>
+                {% else %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 23c-7 0-14 8-14 14 0 5 6 6 14 3 8 3 14 2 14-3 0-6-7-14-14-14Z"/><ellipse cx="10" cy="20" rx="4" ry="6" transform="rotate(-25 10 20)"/><ellipse cx="20" cy="12" rx="4" ry="6"/><ellipse cx="30" cy="12" rx="4" ry="6"/><ellipse cx="39" cy="20" rx="4" ry="6" transform="rotate(25 39 20)"/></svg>
+              {% endcase %}
+            </span>
+            <span><strong>{{ block.settings.title | escape }}</strong><small>{{ block.settings.caption | escape }}</small></span>
+            <span class="yix-pet__arrow" aria-hidden="true">↗</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Yix Pet Store home",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "YIX PET STORE · EVERYDAY JOY" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Little things. Big tail wags." },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>A thoughtful little shop for pets and the people who love them. Find everyday essentials for play, rest and adventures together.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Explore the shop" },
+    { "type": "url", "id": "catalog_link", "label": "Shop link" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "art_caption", "label": "Illustration caption", "default": "Made for the little moments." },
+    { "type": "text", "id": "category_heading", "label": "Category heading", "default": "Shop by companion" }
+  ],
+  "blocks": [
+    {
+      "type": "category", "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "For dogs" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Everyday essentials" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "search_term", "label": "Search fallback", "default": "dog" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "dog", "options": [{ "value": "dog", "label": "Dog" }, { "value": "cat", "label": "Cat" }, { "value": "paw", "label": "Paw" }] },
+        { "type": "select", "id": "tone", "label": "Color", "default": "sage", "options": [{ "value": "sage", "label": "Sage" }, { "value": "peach", "label": "Peach" }, { "value": "cream", "label": "Cream" }] }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Yix Pet Store home", "blocks": [{ "type": "category" }, { "type": "category", "settings": { "title": "For cats", "caption": "Curious little comforts", "search_term": "cat", "icon": "cat", "tone": "peach" } }, { "type": "category", "settings": { "title": "Play & adventure", "caption": "Little moments together", "search_term": "toy", "icon": "paw", "tone": "cream" } }] }]
+}
+{% endschema %}
