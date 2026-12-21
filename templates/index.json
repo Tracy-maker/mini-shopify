@@ -235,10 +235,15 @@
         "play"
       ],
       "settings": {}
+    },
+    "yix_story": {
+      "type": "yix-editorial-story",
+      "settings": {}
     }
   },
   "order": [
     "yix_pet_home",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "yix_story"
   ]
 }

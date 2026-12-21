@@ -1,0 +1,34 @@
+{% liquid
+  assign page_kind = request.page_type
+  assign crumb_title = ''
+  case page_kind
+    when 'product'
+      assign crumb_title = product.title
+    when 'collection'
+      assign crumb_title = collection.title
+    when 'list-collections'
+      assign crumb_title = 'Collections'
+    when 'search'
+      assign crumb_title = 'Search'
+    when 'cart'
+      assign crumb_title = 'Shopping bag'
+    when 'page'
+      assign crumb_title = page.title
+    when 'blog'
+      assign crumb_title = blog.title
+    when 'article'
+      assign crumb_title = article.title
+  endcase
+%}
+{% if crumb_title != blank %}
+  <nav class="yix-breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    {% if page_kind == 'product' or page_kind == 'collection' %}
+      <span aria-hidden="true">/</span><a href="{{ routes.all_products_collection_url }}">Shop</a>
+    {% endif %}
+    {% if page_kind == 'product' and collection != blank %}
+      <span aria-hidden="true">/</span><a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+    {% endif %}
+    <span aria-hidden="true">/</span><span aria-current="page">{{ crumb_title | escape }}</span>
+  </nav>
+{% endif %}

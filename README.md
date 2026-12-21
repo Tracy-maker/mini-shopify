@@ -6,16 +6,16 @@ A genuine Shopify Online Store theme project and hands-on cross-border pet-retai
 - `shopify-theme`: connected theme development and preview. Shopify editor changes may be committed back to this branch.
 - `main`: reviewed stable theme snapshot. Both branches contain native Shopify theme directories; no MongoDB, Express, React admin or old demo server.
 
-## Theme v0.1
+## Theme v0.2 — Yix Pet Atelier
 
-A responsive editorial pet brand homepage, accessible category cards, an editable hero image and text, and Horizon's original native product listing, collection pages, search, product detail, cart and checkout entry points. Categories link to the selected real Shopify collection, with native product search as a fallback. The editorial concept lifestyle image is AI-generated brand direction, not a photograph of actual merchandise. The merchant can replace it in the theme editor. Product cards retain real Shopify data only. Real products, inventory, prices and checkout are controlled in Shopify Admin; no sample order or claim of a real sale.
+A quiet-luxury, chapter-based storefront with interactive dog/cat editorial scenes, a three-step companion-and-routine shopping guide, real Shopify search links, a brand story, native collection filters, product galleries, 3D media support, shopping bag, search, contact and content templates. The theme includes a conditional product-details section for merchant-provided dimensions, materials and care metafields, and an optional About template. It does not create store pages or product records automatically. Categories link to the selected real Shopify collection, with native product search as a fallback. The editorial concept lifestyle image is AI-generated brand direction, not a photograph of actual merchandise. The merchant can replace it in the theme editor. Product cards retain real Shopify data only. Real products, inventory, prices and checkout are controlled in Shopify Admin; no sample order or claim of a real sale.
 
 ## Architecture
 
 | Layer | Current implementation |
 | --- | --- |
 | Presentation | Shopify Liquid, JSON templates, sections and blocks; HTML, CSS and Horizon JavaScript modules |
-| Interaction | Responsive grid, native links and controls, subtle motion with reduced-motion support |
+| Interaction | Responsive grid, native links, accessible custom-element companion finder, progressive chapter transitions and reduced-motion support |
 | Commerce | Shopify-managed products, collections, inventory, cart, customer accounts and checkout |
 | Product media | Horizon product galleries support native Shopify-hosted 3D model and XR rendering when actual model media is uploaded; no model uploaded or verified yet |
 | Deployment | Shopify GitHub native theme integration; no custom database or external hosting required |
@@ -34,3 +34,6 @@ TypeScript and Tailwind CSS are optional development tools, not requirements of 
 No paid themes, apps, external model services, billing or payment configuration are required for this starter theme. Actual business launch, production pricing, shipping, taxes and payment setup are separate future decisions.
 
 References: [Shopify theme architecture](https://shopify.dev/docs/storefronts/themes/architecture), [GitHub integration](https://shopify.dev/docs/storefronts/themes/tools/github), [Theme Check](https://shopify.dev/docs/storefronts/themes/tools/theme-check), [product media](https://shopify.dev/docs/storefronts/themes/product-merchandising/media/support-media).
+
+### Merchant setup remaining
+Create an About page and assign the `page.about` template, set the Contact page to `page.contact`, curate real dog/cat/play/rest/walk collections and configure the main menu. Add actual product media and optional `custom.materials`, `custom.dimensions`, and `custom.care_instructions` metafields. The guided search uses native Shopify catalogue queries; no product recommendations or stock are fabricated.

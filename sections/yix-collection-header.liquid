@@ -1,0 +1,14 @@
+<section class="yix-collection-intro{% if collection.image != blank %} yix-collection-intro--image{% endif %}" aria-labelledby="YixCollection-{{ section.id }}">
+  <div class="yix-collection-intro__copy">
+    <span class="yix-brand-kicker">{{ section.settings.eyebrow | escape }}</span>
+    <h1 id="YixCollection-{{ section.id }}">{{ collection.title | escape }}</h1>
+    {% if collection.description != blank %}<div class="yix-collection-intro__description">{{ collection.description }}</div>{% endif %}
+    <span class="yix-collection-intro__count">{{ collection.all_products_count }} {% if collection.all_products_count == 1 %}item{% else %}items{% endif %}</span>
+  </div>
+  {% if collection.image != blank %}
+    {{ collection.image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 750px) 40vw, 100vw', loading: 'eager', class: 'yix-collection-intro__image' }}
+  {% endif %}
+</section>
+{% schema %}
+{"name":"Yix collection header","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"THE YIX COLLECTION"}],"presets":[{"name":"Yix collection header"}],"enabled_on":{"templates":["collection"]}}
+{% endschema %}

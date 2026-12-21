@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "yix_story": {
+      "type": "yix-editorial-story",
+      "settings": {
+        "eyebrow": "OUR DESIGN PHILOSOPHY",
+        "heading": "A little luxury, every day.",
+        "button": "Explore the shop"
+      }
+    }
+  },
+  "order": [
+    "yix_story"
+  ]
+}

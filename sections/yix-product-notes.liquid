@@ -1,0 +1,18 @@
+{% liquid
+  assign materials = product.metafields.custom.materials
+  assign care = product.metafields.custom.care_instructions
+  assign dimensions = product.metafields.custom.dimensions
+%}
+{% if materials != blank or care != blank or dimensions != blank %}
+  <section class="yix-product-notes" aria-labelledby="YixNotes-{{ section.id }}">
+    <div><span class="yix-brand-kicker">THE LITTLE DETAILS</span><h2 id="YixNotes-{{ section.id }}">Made for everyday life</h2></div>
+    <div class="yix-product-notes__grid">
+      {% if materials != blank %}<article><h3>Materials</h3>{{ materials | metafield_tag }}</article>{% endif %}
+      {% if dimensions != blank %}<article><h3>Dimensions</h3>{{ dimensions | metafield_tag }}</article>{% endif %}
+      {% if care != blank %}<article><h3>Care</h3>{{ care | metafield_tag }}</article>{% endif %}
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{"name":"Yix product notes","settings":[],"presets":[{"name":"Yix product notes"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

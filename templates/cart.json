@@ -59,8 +59,8 @@
       "settings": {
         "section_width": "page-width",
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 24,
-        "padding-block-end": 0
+        "padding-block-start": 32,
+        "padding-block-end": 48
       }
     },
     "product_list_NNFgcy": {

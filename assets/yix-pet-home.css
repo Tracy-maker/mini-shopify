@@ -32,3 +32,28 @@
 @container (max-width:760px){.yix-pet__hero{grid-template-columns:1fr;min-height:0;border-radius:20px}.yix-pet__copy{padding:28px;gap:16px}.yix-pet h1{font-size:clamp(41px,9vw,64px)}.yix-pet__visual{min-height:280px}.yix-pet__image--concept{object-position:70% 50%}.yix-pet__grid{grid-template-columns:1fr}.yix-pet__category{min-height:84px;padding:15px}.yix-pet__categories-head h2{font-size:23px}.yix-pet__categories-head a{font-size:13px}}
 
 .yix-pet__primary svg,.yix-pet__categories-head svg,.yix-pet__arrow svg{display:inline-block;vertical-align:middle;flex:none}
+
+/* Progressive brand journey: never trap scrolling or hide content without JS. */
+.yix-pet{display:block}
+.yix-pet__chapter-mark{display:flex;gap:10px;align-items:center;color:#53654c;font-size:11px;letter-spacing:.1em;font-weight:650;text-transform:uppercase}
+.yix-pet__chapter-mark span:first-child{color:#9a7859;border:1px solid #c8b797;padding:5px 7px;border-radius:99px}
+.yix-pet__switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.yix-pet__switch[hidden],.yix-journey__panel[hidden]{display:none}
+.yix-pet__switch button{border:1px solid #c9c4b5;background:transparent;color:#253e35;border-radius:100px;padding:8px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.yix-pet__switch button[aria-pressed="true"]{background:#253e35;color:#fff;border-color:#253e35}
+.yix-pet__switch button:focus-visible,.yix-pet__chapter-next:focus-visible{outline:2px solid #a38353;outline-offset:3px}
+.yix-pet__chapter-next{font-size:13px;color:#53654c;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:8px}
+.yix-pet__visual[data-companion="dog"] .yix-pet__image--concept,.yix-pet__visual[data-companion="cat"] .yix-pet__image--concept{object-position:center}
+.yix-journey{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,75px);padding:clamp(40px,7vw,96px) 0 30px;scroll-margin-top:100px}
+.yix-journey__intro h2{font-family:Georgia,serif;letter-spacing:-.04em;font-weight:600;line-height:1.08;font-size:clamp(32px,4.5vw,57px);margin:14px 0;color:#253e35}
+.yix-journey__intro p{font-size:16px;max-width:36ch;color:#53654c}
+.yix-journey__panel{display:grid;gap:12px;border-radius:20px;background:#f8f4eb;padding:18px;border:1px solid #e4ddcd}
+.yix-journey__step{display:grid;grid-template-columns:42px 1fr;align-items:start;gap:12px;padding:12px;border-bottom:1px solid #e3dac8}
+.yix-journey__step strong{display:block;font-size:15px;margin-bottom:10px}
+.yix-journey__step--result{border:0}
+.yix-journey__step--result .yix-pet__primary{min-height:44px;font-size:13px}
+.yix-journey__number{font-family:Georgia,serif;color:#a38353;font-size:24px;line-height:1}
+@container (max-width:760px){.yix-journey{grid-template-columns:1fr;gap:16px;padding-block:38px 10px}.yix-journey__panel{padding:10px}.yix-journey__step{padding:10px 5px;grid-template-columns:30px 1fr;gap:8px}}
+@media(prefers-reduced-motion:no-preference){.yix-image-change{animation:yix-image-in .35s ease both}.yix-journey[data-yix-entered="true"]{animation:yix-chapter-in .55s ease both}@keyframes yix-image-in{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:none}}@keyframes yix-chapter-in{from{transform:translateY(13px);opacity:.65}to{transform:none;opacity:1}}}
+
+@container (max-width:760px){.yix-pet__visual{aspect-ratio:1;min-height:0}.yix-pet__visual[data-companion="cat"] .yix-pet__image--concept,.yix-pet__visual[data-companion="dog"] .yix-pet__image--concept{object-position:center top}}
