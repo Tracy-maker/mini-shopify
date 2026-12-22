@@ -64,6 +64,47 @@
       </div>
     </div>
   </div>
+  {% if section.settings.enable_product_3d %}
+    <section class="yc-model-lab" id="YixModel-{{ section.id }}" aria-labelledby="YixModelTitle-{{ section.id }}">
+      <yix-product-3d class="yc-model-lab__layout">
+        <div class="yc-model-lab__stage">
+          <div class="yc-model-lab__viewport" data-model-viewport>
+            <img class="yc-model-lab__fallback" src="{{ 'yix-pet-editorial.webp' | asset_url }}" alt="Pet feeding accessories in a warm studio setting" width="1200" height="900" loading="lazy">
+          </div>
+          <div class="yc-model-lab__rotation" data-model-controls hidden>
+            <button type="button" data-model-turn="-1" aria-label="Rotate left">←</button>
+            <span>Drag to rotate</span>
+            <button type="button" data-model-turn="1" aria-label="Rotate right">→</button>
+          </div>
+        </div>
+        <div class="yc-model-lab__info">
+          <p class="yc-kicker">The design studio</p>
+          <h2 id="YixModelTitle-{{ section.id }}">{{ section.settings.model_heading | escape }}</h2>
+          <p>{{ section.settings.model_description | escape }}</p>
+          <div class="yc-model-lab__controls" data-model-controls hidden>
+            <div class="yc-model-lab__finish">
+              <p>Concept finish: <strong data-finish-name>Sage</strong></p>
+              <div class="yc-model-lab__swatches" role="group" aria-label="Preview concept finishes">
+                <button type="button" data-finish="sage" aria-label="Sage" aria-pressed="true"></button>
+                <button type="button" data-finish="oat" aria-label="Oat" aria-pressed="false"></button>
+                <button type="button" data-finish="charcoal" aria-label="Charcoal" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="yc-model-lab__actions">
+              <button type="button" data-model-explode aria-pressed="false">Explore construction</button>
+              <button type="button" data-model-reset>Reset view</button>
+            </div>
+          </div>
+          <p class="yc-model-lab__note">Original 3D design concept. Colours and construction are illustrative.</p>
+          {% if section.settings.model_product != blank %}
+            <a class="yc-button yc-button--dark" href="{{ section.settings.model_product.url }}">View {{ section.settings.model_product.title | escape }} <span class="yc-arrow" aria-hidden="true"></span></a>
+          {% else %}
+            <a class="yc-button yc-button--dark" href="{{ routes.search_url }}?type=product&amp;q=bowl">Shop feeding essentials <span class="yc-arrow" aria-hidden="true"></span></a>
+          {% endif %}
+        </div>
+      </yix-product-3d>
+    </section>
+  {% endif %}
   {% if section.blocks.size > 0 %}
   <div id="YixCollections-{{ section.id }}" class="yc-companions" data-reveal>
     <div class="yc-section-head"><h2>{{ section.settings.category_heading | escape }}</h2><a class="yc-textlink" href="{{ catalog_url }}">View all <span class="yc-arrow" aria-hidden="true"></span></a></div>
@@ -121,6 +162,7 @@
   </div>
 </yix-cinema>
 <script src="{{ 'yix-cinema.js' | asset_url }}" type="module"></script>
+{% if section.settings.enable_product_3d %}<script src="{{ 'yix-product-3d.js' | asset_url }}" type="module"></script>{% endif %}
 
 {% schema %}
 {
@@ -212,6 +254,29 @@
       "id": "cinematic_motion",
       "label": "Enable cinematic scroll chapters",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_product_3d",
+      "label": "Enable 3D design studio",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "model_heading",
+      "label": "3D studio headline",
+      "default": "Made for the little moments."
+    },
+    {
+      "type": "textarea",
+      "id": "model_description",
+      "label": "3D studio description",
+      "default": "A sculptural feeding bowl with a fluted ceramic shell, removable inner bowl and quiet, grounded base. Get to know every curve."
+    },
+    {
+      "type": "product",
+      "id": "model_product",
+      "label": "Related Shopify product (optional)"
     }
   ],
   "blocks": [
