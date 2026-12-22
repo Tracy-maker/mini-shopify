@@ -1,0 +1,23 @@
+{
+  "name": "cinematic",
+  "version": "1.0.0",
+  "description": "Yix Pet Store cinematic homepage source",
+  "scripts": {
+    "build": "tailwindcss -i src/home.css -o ../../assets/yix-cinema.css --minify && esbuild src/home.ts --bundle --minify --format=esm --target=es2020 --outfile=../../assets/yix-cinema.js",
+    "check": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler src/home.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  },
+  "private": true
+}
