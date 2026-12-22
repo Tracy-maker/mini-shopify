@@ -4,49 +4,68 @@
 %}
 {{ 'yix-cinema.css' | asset_url | stylesheet_tag }}
 <yix-cinema class="yix-cinema" data-search-url="{{ routes.search_url }}" data-catalog-url="{{ catalog_url }}" aria-labelledby="YixPetTitle-{{ section.id }}">
-  <div class="yc-hero" data-motion-hero>
-    <div class="yc-hero__media" data-hero-media>
-      {% if section.settings.hero_image != blank %}
-        {{ section.settings.hero_image | image_url: width: 1920 | image_tag: widths: '480,720,960,1440,1920', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt, class: 'yc-cover' }}
-      {% else %}
-        <img class="yc-cover" src="{{ 'yix-pet-lifestyle.webp' | asset_url }}" width="1440" height="960" alt="A dog and cat sharing a linen pet bed" loading="eager" fetchpriority="high">
-      {% endif %}
-    </div>
-    <div class="yc-hero__shade"></div>
-    <div class="yc-hero__copy" data-hero-copy>
-      <p class="yc-kicker">{{ section.settings.eyebrow | escape }}</p>
-      <h1 id="YixPetTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
-      <div class="yc-hero__desc">{{ section.settings.description }}</div>
-      <div class="yx:flex yx:flex-wrap yx:items-center yx:gap-4">
-        <a class="yc-button yc-button--light" href="{{ catalog_url }}">{{ section.settings.button_label | escape }} <span class="yc-arrow" aria-hidden="true"></span></a>
-        <a class="yc-link" href="#YixRitual-{{ section.id }}">Find their favourites <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <div class="yc-hero__bottom"><span>{% if section.settings.hero_image == blank and section.settings.art_caption != blank %}{{ section.settings.art_caption | escape }}{% endif %}</span><a href="#YixScene-{{ section.id }}" class="yc-scroll">Explore the story <span aria-hidden="true">↓</span></a></div>
-  </div>
-  <div id="YixScene-{{ section.id }}" class="yc-scene" data-motion-scene>
-    <div class="yc-scene__inner">
-      <div class="yc-scene__media">
-        {% if section.settings.story_image != blank %}
-          {{ section.settings.story_image | image_url: width: 1600 | image_tag: widths: '400,720,1000,1600', sizes: '(min-width: 900px) 65vw, 100vw', loading: 'lazy', class: 'yc-cover', alt: section.settings.story_image.alt }}
+  <div class="yc-film" data-film data-enabled="{{ section.settings.cinematic_motion }}">
+    <div class="yc-film__stage" data-stage>
+      <article class="yc-film__chapter yc-film__chapter--home" data-chapter>
+        {% if section.settings.hero_image != blank %}
+          {{ section.settings.hero_image | image_url: width: 1920 | image_tag: widths: '480,720,960,1440,1920', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt, class: 'yc-film__image' }}
         {% else %}
-          <img class="yc-cover" src="{{ 'yix-pet-editorial.webp' | asset_url }}" width="1200" height="900" loading="lazy" alt="Ceramic bowl, leather lead and woven blanket on natural stone">
+          <img class="yc-film__image" src="{{ 'yix-pet-lifestyle.webp' | asset_url }}" width="1440" height="960" alt="Dog and cat sharing a cosy pet bed" loading="eager" fetchpriority="high">
         {% endif %}
-        {% if section.settings.story_image == blank %}
-        <div class="yc-detail yc-detail--bowl" data-hotspot><a href="{{ routes.search_url }}?type=product&amp;q=bowl" aria-label="Explore bowls"><span aria-hidden="true">+</span><span class="yc-detail__label">Feeding</span></a></div>
-        <div class="yc-detail yc-detail--lead" data-hotspot><a href="{{ routes.search_url }}?type=product&amp;q=leash" aria-label="Explore leads"><span aria-hidden="true">+</span><span class="yc-detail__label">Adventure</span></a></div>
+        <div class="yc-film__copy" data-chapter-copy>
+          <p class="yc-kicker">{{ section.settings.eyebrow | escape }}</p>
+          <h1 id="YixPetTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+          <div class="yc-film__description">{{ section.settings.description }}</div>
+          <div class="yx:flex yx:flex-wrap yx:items-center yx:gap-4">
+            <a class="yc-button yc-button--light" href="{{ catalog_url }}">{{ section.settings.button_label | escape }} <span class="yc-arrow" aria-hidden="true"></span></a>
+            <a class="yc-link" href="#YixRitual-{{ section.id }}">Find their favourites <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        {% if section.settings.hero_image == blank and section.settings.art_caption != blank %}<small class="yc-film__credit">{{ section.settings.art_caption | escape }}</small>{% endif %}
+      </article>
+      <article class="yc-film__chapter yc-film__chapter--ritual" data-chapter>
+        {% if section.settings.story_image != blank %}
+          {{ section.settings.story_image | image_url: width: 1920 | image_tag: widths: '480,720,960,1440,1920', sizes: '100vw', loading: 'eager', class: 'yc-film__image', alt: section.settings.story_image.alt }}
+        {% else %}
+          <img class="yc-film__image" src="{{ 'yix-pet-editorial.webp' | asset_url }}" width="1200" height="900" loading="eager" alt="Ceramic bowl, leather lead and woven blanket on natural stone">
         {% endif %}
-      </div>
-      <div class="yc-scene__copy" data-scene-copy>
-        <p class="yc-kicker">The everyday rituals</p>
-        <h2>{{ section.settings.story_heading | escape }}</h2>
-        <p>{{ section.settings.story_text | escape }}</p>
-        <a class="yc-button yc-button--outline" href="{{ catalog_url }}">Explore the collection <span class="yc-arrow" aria-hidden="true"></span></a>
+        <div class="yc-film__copy" data-chapter-copy>
+          <p class="yc-kicker">The everyday rituals</p>
+          <h2>{{ section.settings.story_heading | escape }}</h2>
+          <p class="yc-film__description">{{ section.settings.story_text | escape }}</p>
+          <div class="yx:flex yx:flex-wrap yx:items-center yx:gap-4">
+            <a class="yc-button yc-button--light" href="{{ catalog_url }}">Discover the essentials <span class="yc-arrow" aria-hidden="true"></span></a>
+            <a class="yc-link" href="{{ routes.search_url }}?type=product&amp;q=bowl">Feeding</a>
+            <a class="yc-link" href="{{ routes.search_url }}?type=product&amp;q=leash">Walks</a>
+          </div>
+        </div>
+      </article>
+      <article class="yc-film__chapter yc-film__chapter--companion" data-chapter>
+        {% if section.settings.companion_image != blank %}
+          {{ section.settings.companion_image | image_url: width: 1920 | image_tag: widths: '480,720,960,1440,1920', sizes: '100vw', loading: 'eager', class: 'yc-film__image', alt: section.settings.companion_image.alt }}
+        {% else %}
+          <img class="yc-film__image" src="{{ 'yix-pet-dog.webp' | asset_url }}" width="850" height="850" loading="eager" alt="Curious dog resting on linen">
+        {% endif %}
+        <div class="yc-film__copy" data-chapter-copy>
+          <p class="yc-kicker">For every companion</p>
+          <h2>{{ section.settings.companion_heading | escape }}</h2>
+          <p class="yc-film__description">{{ section.settings.companion_text | escape }}</p>
+          <a class="yc-button yc-button--light" href="#YixRitual-{{ section.id }}">Find your match <span class="yc-arrow" aria-hidden="true"></span></a>
+        </div>
+      </article>
+      <div class="yc-film__bar" data-film-controls hidden>
+        <div class="yc-film__steps" role="group" aria-label="Story chapters">
+          <button type="button" data-chapter-index="0" aria-current="true">Home</button>
+          <button type="button" data-chapter-index="1">Ritual</button>
+          <button type="button" data-chapter-index="2">Companion</button>
+        </div>
+        <div class="yc-film__progress" aria-hidden="true"><i data-film-progress></i></div>
+        <a class="yc-film__skip" href="{% if section.blocks.size > 0 %}#YixCollections-{{ section.id }}{% else %}#YixRitual-{{ section.id }}{% endif %}">Skip to collections <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
   {% if section.blocks.size > 0 %}
-  <div class="yc-companions" data-reveal>
+  <div id="YixCollections-{{ section.id }}" class="yc-companions" data-reveal>
     <div class="yc-section-head"><h2>{{ section.settings.category_heading | escape }}</h2><a class="yc-textlink" href="{{ catalog_url }}">View all <span class="yc-arrow" aria-hidden="true"></span></a></div>
     <div class="yc-rail" data-rail>
       {% for block in section.blocks %}
@@ -163,13 +182,36 @@
       "type": "text",
       "id": "story_heading",
       "label": "Ritual headline",
-      "default": "The beauty in the everyday."
+      "default": "Small things. Big love."
     },
     {
       "type": "textarea",
       "id": "story_text",
       "label": "Ritual description",
-      "default": "From their first stretch to the last walk of the day, discover pieces that fit naturally into the life you share."
+      "default": "Thoughtfully chosen essentials that belong in your everyday life."
+    },
+    {
+      "type": "image_picker",
+      "id": "companion_image",
+      "label": "Companion scene image"
+    },
+    {
+      "type": "text",
+      "id": "companion_heading",
+      "label": "Companion scene heading",
+      "default": "Find their favourite."
+    },
+    {
+      "type": "textarea",
+      "id": "companion_text",
+      "label": "Companion scene description",
+      "default": "From playtime to slow Sunday mornings, there's a little something for every personality."
+    },
+    {
+      "type": "checkbox",
+      "id": "cinematic_motion",
+      "label": "Enable cinematic scroll chapters",
+      "default": true
     }
   ],
   "blocks": [
