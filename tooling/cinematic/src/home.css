@@ -49,3 +49,32 @@
 @media(prefers-reduced-motion:reduce){.yix-cinema *, .yix-cinema *::before,.yix-cinema *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.yc-category:hover .yc-cover,.yc-button:hover{transform:none}}
 
 .yc-arrow{position:relative;display:inline-block;flex:none;width:12px;height:12px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}.yc-arrow::after{content:"";position:absolute;top:4px;right:-1px;width:15px;height:1.5px;background:currentColor;transform:rotate(-45deg);transform-origin:center}.yc-circle .yc-arrow{width:13px;height:13px}
+
+/* Full-screen storytelling: stacked and readable unless motion is enabled by JS. */
+.yc-film{background:#111a15;color:#f5f2e9;--yc-top:var(--header-height,0px)}
+.yc-film__stage{position:relative}
+.yc-film__chapter{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(560px,82svh,1000px);display:flex;align-items:flex-end;background:#111a15}
+.yc-film__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:-3;transform-origin:65% 50%}
+.yc-film__chapter::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d1712ed 0%,#0d1712a0 36%,#1018131a 75%),linear-gradient(0deg,#10181388,transparent 35%);pointer-events:none}
+.yc-film__chapter--ritual .yc-film__image{object-position:50% 55%}
+.yc-film__chapter--companion .yc-film__image{object-position:70% 43%}
+.yc-film__copy{padding:clamp(50px,8vh,100px) var(--yc-gutter) clamp(75px,11vh,130px);width:100%;max-width:850px;display:grid;justify-items:start;gap:clamp(15px,2.5vh,28px)}
+#MainContent .yix-cinema .yc-film h1,#MainContent .yix-cinema .yc-film h2{font-size:clamp(58px,9.2vw,140px);line-height:.89;max-width:10ch;text-wrap:balance;letter-spacing:-.075em}
+.yc-film__description{max-width:36ch;font-size:clamp(15px,1.4vw,20px);line-height:1.55;color:#f3efe7}
+.yc-film__credit{position:absolute;right:var(--yc-gutter);top:14px;color:#fff;background:#10181399;padding:4px 8px;font-size:10px}
+.yc-film--active{height:330svh}
+.yc-film--active .yc-film__stage{position:sticky;top:var(--yc-top);height:calc(100svh - var(--yc-top));min-height:480px;overflow:hidden;isolation:isolate}
+.yc-film--active .yc-film__chapter{position:absolute;inset:0;min-height:0;will-change:opacity;opacity:0;pointer-events:none}
+.yc-film--active .yc-film__chapter:first-child{opacity:1}
+.yc-film--active .yc-film__image,.yc-film--active .yc-film__copy{will-change:transform}
+.yc-film--active .yc-film__copy{padding-bottom:clamp(96px,15vh,160px)}
+.yc-film__bar{position:absolute;z-index:8;left:var(--yc-gutter);right:var(--yc-gutter);bottom:0;min-height:70px;display:flex;align-items:center;gap:24px;justify-content:space-between;border-top:1px solid #ffffff45}
+.yc-film__steps{display:flex;gap:8px;align-items:center}
+.yc-film__steps button{min-height:44px;padding:0 8px;background:none;color:#f4f1e9;border:0;border-bottom:2px solid transparent;cursor:pointer;font:500 12px/1.3 var(--yc-sans)}
+.yc-film__steps button[aria-current=true]{border-color:#d4e2ae}
+.yc-film__progress{height:2px;flex:1;max-width:33vw;background:#ffffff44}
+.yc-film__progress i{display:block;width:0;height:100%;background:#d4e2ae}
+.yc-film__skip{color:#f5f2e9;font-size:12px;white-space:nowrap}
+.yc-companions,.yc-finder{scroll-margin-top:calc(var(--header-height,0px) + 18px)}
+@media(max-width:749px){.yc-film--active{height:290svh}.yc-film__chapter::after{background:linear-gradient(0deg,#0b1712f7 8%,#1018139f 40%,#10181310 85%)}.yc-film__copy{max-width:100%;gap:16px}#MainContent .yix-cinema .yc-film h1,#MainContent .yix-cinema .yc-film h2{font-size:clamp(49px,12vw,82px);max-width:10ch}.yc-film__bar{gap:6px;min-height:62px}.yc-film__steps{gap:2px}.yc-film__steps button{padding:0 4px;font-size:11px}.yc-film__progress{max-width:14vw}.yc-film__skip{font-size:10px}.yc-film--active .yc-film__copy{padding-bottom:90px}}
+@media(max-height:600px){.yc-film--active .yc-film__copy{gap:12px;padding-bottom:76px}#MainContent .yix-cinema .yc-film h1,#MainContent .yix-cinema .yc-film h2{font-size:clamp(45px,8vw,84px)}}
