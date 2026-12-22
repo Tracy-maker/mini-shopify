@@ -234,10 +234,7 @@
         "cat",
         "play"
       ],
-      "settings": {
-        "cinematic_motion": true,
-        "enable_product_3d": true
-      }
+      "settings": {}
     },
     "yix_story": {
       "type": "yix-editorial-story",
